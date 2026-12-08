@@ -1,6 +1,7 @@
 import requests
 import xml.etree.ElementTree as ET
 import torch
+import datetime
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 class newsAPI():
@@ -80,6 +81,24 @@ class newsAPI():
         probabilities = torch.softmax(outputs.logits, dim=-1)
 
         return probabilities
+
+    def get_news(self, stock_index: str):
+        news_titles = []
+        url = f"https://feeds.finance.yahoo.com/rss/2.0/headline?s={stock_index}&region=US&lang=en-US"
+        
+        response = requests.get(url,headers=self.headers)
+        root = ET.fromstring(response.content)
+        
+        company = self.nasdaq_stocks[stock_index].lower()
+
+        for item in root.findall(".//item"):
+            title = item.findtext("title")
+            desc = item.findtext('description')
+            if (company in title.lower() or f"{company}'s" in title.lower() or stock_index in title):
+                news_titles.append(title + ' | '+ desc)
+        return news_titles
+
+
 
 
 
