@@ -35,9 +35,3 @@ python data.py
 ```
 
 The script runs until you stop it and adds one row to `stock_data.csv` every 10 minutes. To start a fresh CSV with only headers, call `new_dataset()`.
-
-## Notes
-
-- The bar start date (`2026-12-06`) and the row indices (`1005–1015`) are hardcoded in `data.py`, so you need to change them for each new session.
-- `get_scores` downloads the sentiment model the first time you run it.
-- Keep `api.env` out of version control. Add it to `.gitignore`.
